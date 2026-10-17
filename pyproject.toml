@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "buddy-desktop-mvp"
+dynamic = ["version"]
+description = "A Windows voice assistant with local and cloud models and reviewed desktop actions"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "PySide6>=6.8,<7", "requests>=2.32,<3", "numpy>=2,<3",
+  "sounddevice>=0.5,<1", "soundfile>=0.13,<1", "faster-whisper>=1.2,<2",
+  # PyAV 19 removed metadata_errors, still used by faster-whisper 1.2.1.
+  "av>=11,<19",
+  "websocket-client>=1.8,<2", "pyautogui>=0.9.54,<1", "Pillow>=11,<13",
+  "pywinauto>=0.6.9,<1; sys_platform == 'win32'", "pywin32>=308; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "pyinstaller>=6,<7"]
+
+[project.scripts]
+buddy = "buddy.app:main"
+
+[tool.setuptools.packages.find]
+include = ["buddy*"]
+
+[tool.setuptools.dynamic]
+version = {attr = "buddy.__version__"}
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
